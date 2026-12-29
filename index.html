@@ -173,4 +173,1185 @@
       color: var(--text-muted);
       border: 1px solid var(--border);
       padding: 8px 14px;
-      font-size:
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toggle-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .toggle-btn.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+      font-weight: 600;
+    }
+
+    .window-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Sector Rotation 3x4 Heatmap */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sector-tile {
+      position: relative;
+      text-align: left;
+      border: 2px solid transparent;
+      padding: 18px 18px 16px;
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.12s ease, border-color 0.12s ease;
+    }
+
+    .sector-tile:hover {
+      filter: brightness(0.96);
+      transform: translateY(-1px);
+    }
+
+    .sector-tile.selected {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 1px var(--accent-amber);
+    }
+
+    .sector-tile.is-pos {
+      background: var(--pos-bg);
+      color: var(--pos-val);
+    }
+
+    .sector-tile.is-pos .tile-name { color: var(--pos-label); }
+    .sector-tile.is-pos .tile-sub { color: var(--pos-sub); }
+
+    .sector-tile.is-neg {
+      background: var(--neg-bg);
+      color: var(--neg-val);
+    }
+
+    .sector-tile.is-neg .tile-name { color: var(--neg-label); }
+    .sector-tile.is-neg .tile-sub { color: var(--neg-sub); }
+
+    .sector-tile.is-flat {
+      background: var(--flat-bg);
+      color: var(--flat-val);
+    }
+
+    .sector-tile.is-flat .tile-name { color: var(--flat-label); }
+    .sector-tile.is-flat .tile-sub { color: var(--flat-sub); }
+
+    .sector-tile.is-bench {
+      background: var(--bench-bg);
+      color: var(--bench-val);
+      cursor: default;
+    }
+
+    .sector-tile.is-bench:hover {
+      filter: none;
+      transform: none;
+    }
+
+    .sector-tile.is-bench .tile-name {
+      color: var(--bench-label);
+      font-weight: 700;
+    }
+
+    .sector-tile.is-bench .tile-sub { color: var(--bench-sub); }
+
+    .tile-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .tile-value {
+      font-size: 1.95rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 8px 0 6px;
+      line-height: 1.1;
+    }
+
+    .tile-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    /* Sector Detail Drawer */
+    .detail-drawer {
+      display: none;
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 18px 20px;
+    }
+
+    .detail-drawer.open {
+      display: block;
+    }
+
+    .drawer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .drawer-title h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .ticker-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      letter-spacing: 0.03em;
+    }
+
+    .drawer-meta {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .drawer-close {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-close:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .drawer-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .drawer-table th,
+    .drawer-table td {
+      text-align: left;
+      padding: 9px 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .drawer-table th {
+      color: var(--text-muted);
+      font-weight: 500;
+      border-top: none;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .val-pos { color: var(--accent-green); font-weight: 600; }
+    .val-neg { color: var(--accent-red); font-weight: 600; }
+    .val-flat { color: var(--text-muted); font-weight: 600; }
+
+    /* Lower Grid: VIX + Upcoming Dates */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .vix-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .vix-level {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .vix-delta {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .vix-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .vix-badge.calm {
+      background: rgba(74, 222, 128, 0.12);
+      border-color: rgba(74, 222, 128, 0.3);
+      color: var(--accent-green);
+    }
+
+    .vix-badge.elevated {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: var(--accent-red);
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 290px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .chart-footnote {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Calendar */
+    .cal-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .cal-filters .toggle-btn {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 350px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .event-row {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+
+    .event-date-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+      padding-right: 10px;
+      line-height: 1.15;
+    }
+
+    .event-month {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .event-day {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 2px 0;
+    }
+
+    .event-dow {
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    .event-main {
+      min-width: 0;
+    }
+
+    .event-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .event-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .tag-fed {
+      background: rgba(192, 132, 252, 0.14);
+      border-color: rgba(192, 132, 252, 0.35);
+      color: var(--accent-purple);
+    }
+
+    .tag-inflation {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: var(--accent-amber);
+    }
+
+    .tag-macro {
+      background: rgba(96, 165, 250, 0.14);
+      border-color: rgba(96, 165, 250, 0.35);
+      color: var(--accent-blue);
+    }
+
+    .tag-earnings {
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.35);
+      color: var(--accent-green);
+    }
+
+    .tag-ticker {
+      background: var(--bg);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tag-impact-high {
+      color: var(--accent-red);
+      border-color: rgba(248, 113, 113, 0.3);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .event-countdown {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .event-countdown.soon {
+      color: var(--accent-amber);
+    }
+
+    .empty-state {
+      padding: 28px 14px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      border: 1px dashed var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .heatmap-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .tile-value {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 12px 44px;
+      }
+
+      .section-header {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .header-actions {
+        align-items: flex-start;
+      }
+
+      .updated-meta {
+        text-align: left;
+      }
+
+      .event-row {
+        grid-template-columns: 56px 1fr;
+      }
+
+      .event-countdown {
+        grid-column: 2;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div id="statusBanner" class="status-banner" role="status">
+      <span id="statusBannerText"></span>
+    </div>
+
+    <!-- Sector Rotation Section -->
+    <section aria-labelledby="sectorHeading">
+      <div class="section-header">
+        <div>
+          <h1 id="sectorHeading">Sector rotation</h1>
+          <p class="subtitle">Which parts of the US market are leading or lagging?</p>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="refresh-btn" type="button">Refresh</button>
+          <div id="updatedMeta" class="updated-meta">Loading…</div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="btn-group" role="group" aria-label="Timeframe">
+          <button class="toggle-btn" data-timeframe="1d" type="button">1 day</button>
+          <button class="toggle-btn" data-timeframe="1w" type="button">1 week</button>
+          <button class="toggle-btn" data-timeframe="1m" type="button">1 month</button>
+        </div>
+        <div class="btn-group" role="group" aria-label="Return mode">
+          <button class="toggle-btn" data-mode="absolute" type="button">Absolute return</button>
+          <button class="toggle-btn" data-mode="vs_sp500" type="button">Versus S&amp;P 500</button>
+        </div>
+      </div>
+
+      <div id="windowCaption" class="window-caption">Closing prices: —</div>
+
+      <div id="heatmapGrid" class="heatmap-grid" aria-live="polite"></div>
+
+      <!-- Clickable Sector Detail Drawer -->
+      <aside id="detailDrawer" class="detail-drawer" aria-label="Sector detail">
+        <div class="drawer-top">
+          <div>
+            <div class="drawer-title">
+              <h3 id="drawerName">—</h3>
+              <span id="drawerTicker" class="ticker-pill">—</span>
+            </div>
+            <div id="drawerMeta" class="drawer-meta">—</div>
+          </div>
+          <button id="drawerClose" class="drawer-close" type="button" aria-label="Close sector detail">&times;</button>
+        </div>
+        <table class="drawer-table">
+          <thead>
+            <tr>
+              <th>Window</th>
+              <th>Absolute Return</th>
+              <th>Versus S&amp;P 500</th>
+              <th>S&amp;P 500 Baseline</th>
+            </tr>
+          </thead>
+          <tbody id="drawerBody"></tbody>
+        </table>
+      </aside>
+    </section>
+
+    <!-- VIX Chart + Upcoming Impactful Dates -->
+    <section class="lower-grid">
+      <!-- CBOE VIX Panel -->
+      <div class="panel" aria-labelledby="vixHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="vixHeading">CBOE Volatility Index (VIX)</h2>
+            <div class="vix-stats">
+              <span id="vixLevel" class="vix-level">—</span>
+              <span id="vixDelta" class="vix-delta">—</span>
+              <span id="vixBadge" class="vix-badge calm">—</span>
+            </div>
+          </div>
+          <div class="btn-group" role="group" aria-label="VIX range">
+            <button class="toggle-btn" data-vix-range="1M" type="button">1M</button>
+            <button class="toggle-btn" data-vix-range="3M" type="button">3M</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="vixCanvas"></canvas>
+        </div>
+        <div class="chart-footnote">
+          <span id="vixRangeSummary">Ticker: ^VIX</span>
+          <span>Dashed line: 20 elevated threshold</span>
+        </div>
+      </div>
+
+      <!-- Upcoming Impactful Dates Panel -->
+      <div class="panel" aria-labelledby="calendarHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="calendarHeading">Upcoming impactful dates</h2>
+            <p class="subtitle">Fed meetings, inflation prints &amp; major earnings</p>
+          </div>
+        </div>
+        <div class="cal-filters" role="group" aria-label="Calendar category filter">
+          <button class="toggle-btn" data-cal-filter="All" type="button">All</button>
+          <button class="toggle-btn" data-cal-filter="Fed" type="button">Fed</button>
+          <button class="toggle-btn" data-cal-filter="Inflation" type="button">Inflation</button>
+          <button class="toggle-btn" data-cal-filter="Macro" type="button">Macro</button>
+          <button class="toggle-btn" data-cal-filter="Earnings" type="button">Earnings</button>
+        </div>
+        <div id="eventList" class="event-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "market_briefing_ui_v1";
+
+    const DEFAULT_STATE = {
+      timeframe: "1w",
+      mode: "absolute",
+      vixRange: "3M",
+      calFilter: "All",
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        return {
+          timeframe: ["1d", "1w", "1m"].includes(parsed.timeframe) ? parsed.timeframe : DEFAULT_STATE.timeframe,
+          mode: ["absolute", "vs_sp500"].includes(parsed.mode) ? parsed.mode : DEFAULT_STATE.mode,
+          vixRange: ["1M", "3M"].includes(parsed.vixRange) ? parsed.vixRange : DEFAULT_STATE.vixRange,
+          calFilter: ["All", "Fed", "Inflation", "Macro", "Earnings"].includes(parsed.calFilter) ? parsed.calFilter : DEFAULT_STATE.calFilter,
+        };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(uiState));
+      } catch {
+        // Ignore storage quota / privacy mode errors
+      }
+    }
+
+    const uiState = loadSavedState();
+    let dashboardData = null;
+    let selectedTicker = null;
+    let vixChart = null;
+
+    // Fallback preview data used only if ./data.json is not yet generated
+    const FALLBACK_DATA = {
+      updated_at_pt: "Sample preview",
+      as_of_close: "2026-12-28",
+      date_windows: {
+        "1d": { start: "2026-12-24", end: "2026-12-28" },
+        "1w": { start: "2026-12-21", end: "2026-12-28" },
+        "1m": { start: "2026-11-27", end: "2026-12-28" },
+      },
+      sp500: {
+        ticker: "^GSPC",
+        name: "S&P 500",
+        close: 6912.40,
+        absolute: { "1d": 0.14, "1w": 0.97, "1m": 2.45 },
+      },
+      sectors: [
+        { ticker: "XLK", name: "Technology", close: 241.30, absolute: { "1d": -0.32, "1w": -0.74, "1m": 1.12 }, vs_sp500: { "1d": -0.46, "1w": -1.71, "1m": -1.33 } },
+        { ticker: "XLC", name: "Communication services", close: 102.45, absolute: { "1d": 0.25, "1w": 1.54, "1m": 2.90 }, vs_sp500: { "1d": 0.11, "1w": 0.57, "1m": 0.45 } },
+        { ticker: "XLY", name: "Consumer discretionary", close: 228.10, absolute: { "1d": 0.12, "1w": 0.83, "1m": 1.65 }, vs_sp500: { "1d": -0.02, "1w": -0.14, "1m": -0.80 } },
+        { ticker: "XLP", name: "Consumer staples", close: 84.75, absolute: { "1d": 0.44, "1w": 2.33, "1m": 3.40 }, vs_sp500: { "1d": 0.30, "1w": 1.36, "1m": 0.95 } },
+        { ticker: "XLF", name: "Financials", close: 52.80, absolute: { "1d": 0.31, "1w": 1.87, "1m": 3.15 }, vs_sp500: { "1d": 0.17, "1w": 0.90, "1m": 0.70 } },
+        { ticker: "XLV", name: "Health care", close: 151.20, absolute: { "1d": 0.38, "1w": 1.85, "1m": 2.88 }, vs_sp500: { "1d": 0.24, "1w": 0.88, "1m": 0.43 } },
+        { ticker: "XLI", name: "Industrials", close: 146.90, absolute: { "1d": 0.29, "1w": 1.75, "1m": 2.74 }, vs_sp500: { "1d": 0.15, "1w": 0.78, "1m": 0.29 } },
+        { ticker: "XLE", name: "Energy", close: 108.60, absolute: { "1d": 0.62, "1w": 2.89, "1m": 5.42 }, vs_sp500: { "1d": 0.48, "1w": 1.92, "1m": 2.97 } },
+        { ticker: "XLB", name: "Materials", close: 96.40, absolute: { "1d": 0.41, "1w": 2.09, "1m": 3.05 }, vs_sp500: { "1d": 0.27, "1w": 1.12, "1m": 0.60 } },
+        { ticker: "XLU", name: "Utilities", close: 81.15, absolute: { "1d": 0.35, "1w": 1.84, "1m": 2.18 }, vs_sp500: { "1d": 0.21, "1w": 0.87, "1m": -0.27 } },
+        { ticker: "XLRE", name: "Real estate", close: 44.30, absolute: { "1d": 0.54, "1w": 2.82, "1m": 3.84 }, vs_sp500: { "1d": 0.40, "1w": 1.85, "1m": 1.39 } },
+      ],
+      vix: {
+        ticker: "^VIX",
+        latest: 15.69,
+        change: 0.87,
+        change_pct: 5.87,
+        threshold: 20.0,
+        series_3m: [
+          { date: "2026-10-05", close: 18.40 }, { date: "2026-10-12", close: 20.85 },
+          { date: "2026-10-19", close: 19.60 }, { date: "2026-10-26", close: 17.90 },
+          { date: "2026-11-02", close: 21.30 }, { date: "2026-11-09", close: 18.75 },
+          { date: "2026-11-16", close: 16.90 }, { date: "2026-11-23", close: 15.80 },
+          { date: "2026-11-30", close: 16.25 }, { date: "2026-12-04", close: 17.10 },
+          { date: "2026-12-08", close: 16.45 }, { date: "2026-12-11", close: 15.95 },
+          { date: "2026-12-15", close: 16.70 }, { date: "2026-12-18", close: 18.10 },
+          { date: "2026-12-22", close: 17.35 }, { date: "2026-12-23", close: 15.68 },
+          { date: "2026-12-24", close: 14.82 }, { date: "2026-12-28", close: 15.69 },
+        ],
+      },
+      upcoming_dates: [
+        { date: "2027-01-05", category: "Macro", title: "JOLTS Job Openings (Nov)", impact: "Medium" },
+        { date: "2027-01-08", category: "Macro", title: "US Employment Situation / Payrolls (Dec)", impact: "High" },
+        { date: "2027-01-13", category: "Inflation", title: "CPI Inflation Report (Dec)", impact: "High" },
+        { date: "2027-01-14", category: "Inflation", title: "PPI Producer Price Index (Dec)", impact: "Medium" },
+        { date: "2027-01-15", category: "Macro", title: "US Retail Sales (Dec)", impact: "Medium" },
+        { date: "2027-01-27", category: "Fed", title: "FOMC Rate Decision (Jan 26-27)", impact: "High" },
+        { date: "2027-01-28", category: "Inflation", title: "Advance Q4 GDP & Dec PCE", impact: "High" },
+        { date: "2027-03-17", category: "Fed", title: "FOMC Rate Decision & SEP (Mar 16-17)", impact: "High" },
+      ],
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtPct(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+      const num = Number(val);
+      const sign = num > 0 ? "+" : num < 0 ? "−" : "";
+      return `${sign}${Math.abs(num).toFixed(2)}%`;
+    }
+
+    function fmtPrice(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+      return `$${Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function fmtSignedPoints(val) {
+      if (val === null || val === undefined || Number.isNaN(Number(val))) return "—";
+      const num = Number(val);
+      const sign = num > 0 ? "+" : num < 0 ? "−" : "";
+      return `${sign}${Math.abs(num).toFixed(2)}`;
+    }
+
+    function valueClass(val) {
+      if (val === null || val === undefined || Number(val) === 0) return "val-flat";
+      return Number(val) > 0 ? "val-pos" : "val-neg";
+    }
+
+    function parseIsoDateLocal(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function daysUntilPT(isoDate) {
+      const todayPT = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Los_Angeles",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+
+      const [ty, tm, td] = todayPT.split("-").map(Number);
+      const [ey, em, ed] = isoDate.split("-").map(Number);
+      const diffMs = Date.UTC(ey, em - 1, ed) - Date.UTC(ty, tm - 1, td);
+      return Math.round(diffMs / 86400000);
+    }
+
+    function showBanner(msg) {
+      const banner = document.getElementById("statusBanner");
+      const text = document.getElementById("statusBannerText");
+      if (!msg) {
+        banner.classList.remove("visible");
+        text.textContent = "";
+      } else {
+        text.textContent = msg;
+        banner.classList.add("visible");
+      }
+    }
+
+    function syncControlButtons() {
+      document.querySelectorAll("[data-timeframe]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.timeframe === uiState.timeframe);
+      });
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === uiState.mode);
+      });
+      document.querySelectorAll("[data-vix-range]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.vixRange === uiState.vixRange);
+      });
+      document.querySelectorAll("[data-cal-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.calFilter === uiState.calFilter);
+      });
+    }
+
+    function renderHeatmap() {
+      if (!dashboardData) return;
+
+      const tf = uiState.timeframe;
+      const mode = uiState.mode;
+      const win = dashboardData.date_windows?.[tf];
+      const caption = document.getElementById("windowCaption");
+
+      if (win?.start && win?.end) {
+        caption.textContent = `Closing prices: ${win.start} to ${win.end}`;
+      } else {
+        caption.textContent = `As of close: ${dashboardData.as_of_close || "—"}`;
+      }
+
+      const grid = document.getElementById("heatmapGrid");
+      const tilesHtml = (dashboardData.sectors || []).map((sector) => {
+        const val = sector[mode]?.[tf];
+        const cls =
+          val === null || val === undefined || Number(val) === 0
+            ? "is-flat"
+            : Number(val) > 0
+            ? "is-pos"
+            : "is-neg";
+        const isSel = selectedTicker === sector.ticker ? "selected" : "";
+        const subLabel =
+          mode === "vs_sp500"
+            ? `${escapeHtml(sector.ticker)} · vs S&P 500`
+            : `${escapeHtml(sector.ticker)} · sector ETF`;
+
+        return `
+          <button
+            type="button"
+            class="sector-tile ${cls} ${isSel}"
+            data-sector-ticker="${escapeHtml(sector.ticker)}"
+            aria-pressed="${selectedTicker === sector.ticker}"
+          >
+            <span class="tile-name">${escapeHtml(sector.name)}</span>
+            <span class="tile-value">${fmtPct(val)}</span>
+            <span class="tile-sub">${subLabel}</span>
+          </button>
+        `;
+      });
+
+      const spVal = dashboardData.sp500?.absolute?.[tf];
+      const spSub = mode === "vs_sp500" ? "Benchmark · price return" : "Price return";
+      tilesHtml.push(`
+        <div class="sector-tile is-bench" aria-label="S&amp;P 500 Benchmark">
+          <span class="tile-name">S&amp;P 500</span>
+          <span class="tile-value">${fmtPct(spVal)}</span>
+          <span class="tile-sub">${spSub}</span>
+        </div>
+      `);
+
+      grid.innerHTML = tilesHtml.join("");
+
+      grid.querySelectorAll("[data-sector-ticker]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ticker = btn.dataset.sectorTicker;
+          selectedTicker = selectedTicker === ticker ? null : ticker;
+          renderHeatmap();
+          renderSectorDrawer();
+        });
+      });
+    }
+
+    function renderSectorDrawer() {
+      const drawer = document.getElementById("detailDrawer");
+      if (!dashboardData || !selectedTicker) {
+        drawer.classList.remove("open");
+        return;
+      }
+
+      const sectors = dashboardData.sectors || [];
+      const sector = sectors.find((s) => s.ticker === selectedTicker);
+      if (!sector) {
+        drawer.classList.remove("open");
+        return;
+      }
+
+      const tf = uiState.timeframe;
+      const mode = uiState.mode;
+      const sorted = [...sectors].sort((a, b) => (b[mode]?.[tf] ?? -999) - (a[mode]?.[tf] ?? -999));
+      const rank = sorted.findIndex((s) => s.ticker === sector.ticker) + 1;
+      const tfLabel = tf === "1d" ? "1 day" : tf === "1w" ? "1 week" : "1 month";
+
+      document.getElementById("drawerName").textContent = sector.name;
+      document.getElementById("drawerTicker").textContent = sector.ticker;
+      document.getElementById("drawerMeta").textContent =
+        `Last close: ${fmtPrice(sector.close)} · Rank #${rank} of ${sectors.length} (${tfLabel})`;
+
+      const rows = [
+        { key: "1d", label: "1 day" },
+        { key: "1w", label: "1 week" },
+        { key: "1m", label: "1 month" },
+      ];
+
+      document.getElementById("drawerBody").innerHTML = rows
+        .map((r) => {
+          const absVal = sector.absolute?.[r.key];
+          const relVal = sector.vs_sp500?.[r.key];
+          const spVal = dashboardData.sp500?.absolute?.[r.key];
+          return `
+            <tr>
+              <td>${r.label}</td>
+              <td class="${valueClass(absVal)}">${fmtPct(absVal)}</td>
+              <td class="${valueClass(relVal)}">${fmtPct(relVal)}</td>
+              <td class="${valueClass(spVal)}">${fmtPct(spVal)}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      drawer.classList.add("open");
+    }
+
+    // Inline Chart.js plugin to draw the 20 elevated threshold line & zone
+    const vixThresholdPlugin = {
+      id: "vixThresholdLine",
+      beforeDatasetsDraw(chart, _args, pluginOptions) {
+        const threshold = pluginOptions?.value ?? 20;
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea || !scales.y) return;
+
+        const yPos = scales.y.getPixelForValue(threshold);
+        ctx.save();
+
+        // Subtle red tint above threshold
+        if (yPos > chartArea.top) {
+          const bandHeight = Math.min(yPos, chartArea.bottom) - chartArea.top;
+          ctx.fillStyle = "rgba(248, 113, 113, 0.06)";
+          ctx.fillRect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, bandHeight);
+        }
+
+        // Dashed horizontal threshold line
+        if (yPos >= chartArea.top && yPos <= chartArea.bottom) {
+          ctx.beginPath();
+          ctx.setLineDash([6, 5]);
+          ctx.strokeStyle = "rgba(248, 113, 113, 0.78)";
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(chartArea.left, yPos);
+          ctx.lineTo(chartArea.right, yPos);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#fca5a5";
+          ctx.font = "600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(`Elevated (${threshold})`, chartArea.right - 6, yPos - 6);
+        }
+        ctx.restore();
+      },
+    };
+
+    function renderVixChart() {
+      if (!dashboardData?.vix) return;
+
+      const vix = dashboardData.vix;
+      const threshold = Number(vix.threshold ?? 20);
+      const latest = Number(vix.latest);
+      const change = Number(vix.change ?? 0);
+      const changePct = Number(vix.change_pct ?? 0);
+
+      document.getElementById("vixLevel").textContent = Number.isFinite(latest) ? latest.toFixed(2) : "—";
+
+      const deltaEl = document.getElementById("vixDelta");
+      deltaEl.textContent = `${fmtSignedPoints(change)} (${fmtPct(changePct)})`;
+      deltaEl.className = `vix-delta ${change > 0 ? "val-neg" : change < 0 ? "val-pos" : "val-flat"}`;
+
+      const badgeEl = document.getElementById("vixBadge");
+      const isElevated = latest >= threshold;
+      badgeEl.textContent = isElevated ? `Above ${threshold} · Elevated` : `Below ${threshold} · Calm`;
+      badgeEl.className = `vix-badge ${isElevated ? "elevated" : "calm"}`;
+
+      const fullSeries = Array.isArray(vix.series_3m) ? vix.series_3m : [];
+      const points = uiState.vixRange === "1M" ? fullSeries.slice(-22) : fullSeries;
+
+      const values = points.map((p) => Number(p.close));
+      const labels = points.map((p) => p.date);
+
+      if (values.length > 0) {
+        const minV = Math.min(...values);
+        const maxV = Math.max(...values);
+        document.getElementById("vixRangeSummary").textContent =
+          `Ticker: ${vix.ticker || "^VIX"} · ${uiState.vixRange} range: ${minV.toFixed(2)} – ${maxV.toFixed(2)}`;
+      }
+
+      const yMin = Math.max(8, Math.floor(Math.min(...values, threshold - 4) - 1.5));
+      const yMax = Math.ceil(Math.max(...values, threshold + 2) + 1.5);
+
+      const canvas = document.getElementById("vixCanvas");
+      if (vixChart) {
+        vixChart.destroy();
+      }
+
+      vixChart = new Chart(canvas, {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "CBOE VIX",
+              data: values,
+              borderColor: "#f3efe6",
+              backgroundColor: "rgba(243, 239, 230, 0.08)",
+              borderWidth: 2,
+              fill: true,
+              tension: 0.2,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              pointHoverBackgroundColor: "#fbbf24",
+              pointHoverBorderColor: "#0c0b0a",
+              pointHoverBorderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: "index",
+            intersect: false,
+          },
+          plugins: {
+            legend: { display: false },
+            vixThresholdLine: { value: threshold },
+            tooltip: {
+              backgroundColor: "#1c1a17",
+              borderColor: "#3b3833",
+              borderWidth: 1,
+              titleColor: "#f3efe6",
+              bodyColor: "#d6d2c9",
+              padding: 10,
+              displayColors: false,
+              callbacks: {
+                label(ctx) {
+                  const val = Number(ctx.parsed.y);
+                  const diff = val - threshold;
+                  const diffStr = `${diff >= 0 ? "+" : "−"}${Math.abs(diff).toFixed(2)} vs ${threshold}`;
+                  return [`Close: ${val.toFixed(2)}`, diffStr];
+                },
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: "#7c766d",
+                maxTicksLimit: 6,
+                callback(_val, idx) {
+                  const iso = labels[idx];
+                  if (!iso) return "";
+                  const dt = parseIsoDateLocal(iso);
+                  return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+                },
+              },
+            },
+            y: {
+              min: yMin,
+              max: yMax,
+              grid: { color: "rgba(255, 255, 255, 0.06)" },
+              ticks: {
+                color: "#a8a298",
+                precision: 0,
+              },
+            },
+          },
+        },
+        plugins: [vixThresholdPlugin],
+      });
+    }
+
+    function renderCalendar() {
+      const list = document.getElementById("eventList");
+      const allEvents = Array.isArray(dashboardData?.upcoming_dates) ? dashboardData.upcoming_dates : [];
+      const filtered =
+        uiState.calFilter === "All"
+          ? allEvents
+          : allEvents.filter((e) => (e.category || "").toLowerCase() === uiState.calFilter.toLowerCase());
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">No upcoming ${escapeHtml(uiState.calFilter)} events scheduled.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((ev) => {
+          const dt = parseIsoDateLocal(ev.date);
+          const month = dt.toLocaleDateString("en-US", { month: "short" });
+          const day = dt.getDate();
+          const dow = dt.toLocaleDateString("en-US", { weekday: "short" });
+
+          const dLeft = daysUntilPT(ev.date);
+          let countdownText = "";
+          if (dLeft < 0) countdownText = `${Math.abs(dLeft)}d ago`;
+          else if (dLeft === 0) countdownText = "Today";
+          else if (dLeft === 1) countdownText = "Tomorrow";
+          else countdownText = `In ${dLeft}d`;
+
+          const soonClass = dLeft >= 0 && dLeft <= 7 ? "soon" : "";
+          const catSlug = (ev.category || "macro").toLowerCase();
+          const tickerTag = ev.ticker
+            ? `<span class="tag tag-ticker">${escapeHtml(ev.ticker)}</span>`
+            : "";
+          const impactTag =
+            (ev.impact || "").toLowerCase() === "high"
+              ? `<span class="tag tag-impact-high">High impact</span>`
+              : "";
+
+          return `
+            <div class="event-row">
+              <div class="event-date-box">
+                <span class="event-month">${month}</span>
+                <span class="event-day">${day}</span>
+                <span class="event-dow">${dow}</span>
+              </div>
+              <div class="event-main">
+                <div class="event-title">${escapeHtml(ev.title)}</div>
+                <div class="event-tags">
+                  <span class="tag tag-${escapeHtml(catSlug)}">${escapeHtml(ev.category || "Macro")}</span>
+                  ${tickerTag}
+                  ${impactTag}
+                </div>
+              </div>
+              <div class="event-countdown ${soonClass}">${countdownText}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      syncControlButtons();
+      renderHeatmap();
+      renderSectorDrawer();
+      renderVixChart();
+      renderCalendar();
+
+      const meta = document.getElementById("updatedMeta");
+      const closeDate = dashboardData?.as_of_close ? `Close ${dashboardData.as_of_close}` : "";
+      const updatedPT = dashboardData?.updated_at_pt ? `Updated ${dashboardData.updated_at_pt}` : "";
+      meta.textContent = [closeDate, updatedPT].filter(Boolean).join(" · ") || "—";
+    }
+
+    async function loadBriefingData() {
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      btn.textContent = "Refreshing…";
+
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        dashboardData = await res.json();
+        showBanner("");
+      } catch (err) {
+        dashboardData = FALLBACK_DATA;
+        showBanner("Showing sample preview — run the GitHub Actions workflow to generate live data.json.");
+      } finally {
+        renderAll();
+        btn.disabled = false;
+        btn.textContent = "Refresh";
+      }
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-timeframe]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.timeframe = btn.dataset.timeframe;
+          saveState();
+          syncControlButtons();
+          renderHeatmap();
+          renderSectorDrawer();
+        });
+      });
+
+      document.querySelectorAll("[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.mode = btn.dataset.mode;
+          saveState();
+          syncControlButtons();
+          renderHeatmap();
+          renderSectorDrawer();
+        });
+      });
+
+      document.querySelectorAll("[data-vix-range]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.vixRange = btn.dataset.vixRange;
+          saveState();
+          syncControlButtons();
+          renderVixChart();
+        });
+      });
+
+      document.querySelectorAll("[data-cal-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          uiState.calFilter = btn.dataset.calFilter;
+          saveState();
+          syncControlButtons();
+          renderCalendar();
+        });
+      });
+
+      document.getElementById("drawerClose").addEventListener("click", () => {
+        selectedTicker = null;
+        renderHeatmap();
+        renderSectorDrawer();
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", loadBriefingData);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      loadBriefingData();
+    });
+  </script>
+</body>
+</html>
