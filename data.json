@@ -1,0 +1,618 @@
+{
+  "updated_at_pt": "2026-12-28 09:09 PM PST",
+  "as_of_close": "2026-12-28",
+  "date_windows": {
+    "1d": {
+      "start": "2026-12-24",
+      "end": "2026-12-28"
+    },
+    "1w": {
+      "start": "2026-12-18",
+      "end": "2026-12-28"
+    },
+    "1m": {
+      "start": "2026-11-25",
+      "end": "2026-12-28"
+    }
+  },
+  "sp500": {
+    "ticker": "^GSPC",
+    "name": "S&P 500",
+    "close": 7418.97,
+    "absolute": {
+      "1d": -0.16,
+      "1w": 1.61,
+      "1m": 3.29
+    }
+  },
+  "sectors": [
+    {
+      "ticker": "XLK",
+      "name": "Technology",
+      "close": 167.34,
+      "absolute": {
+        "1d": -0.13,
+        "1w": -0.55,
+        "1m": 7.41
+      },
+      "vs_sp500": {
+        "1d": 0.03,
+        "1w": -2.16,
+        "1m": 4.12
+      }
+    },
+    {
+      "ticker": "XLC",
+      "name": "Communication services",
+      "close": 117.0,
+      "absolute": {
+        "1d": -0.87,
+        "1w": 2.64,
+        "1m": 11.03
+      },
+      "vs_sp500": {
+        "1d": -0.71,
+        "1w": 1.03,
+        "1m": 7.74
+      }
+    },
+    {
+      "ticker": "XLY",
+      "name": "Consumer discretionary",
+      "close": 118.51,
+      "absolute": {
+        "1d": -0.42,
+        "1w": 0.71,
+        "1m": 0.87
+      },
+      "vs_sp500": {
+        "1d": -0.26,
+        "1w": -0.9,
+        "1m": -2.42
+      }
+    },
+    {
+      "ticker": "XLP",
+      "name": "Consumer staples",
+      "close": 89.29,
+      "absolute": {
+        "1d": 0.31,
+        "1w": 0.17,
+        "1m": -3.26
+      },
+      "vs_sp500": {
+        "1d": 0.47,
+        "1w": -1.44,
+        "1m": -6.55
+      }
+    },
+    {
+      "ticker": "XLF",
+      "name": "Financials",
+      "close": 55.98,
+      "absolute": {
+        "1d": -0.21,
+        "1w": 1.95,
+        "1m": -0.94
+      },
+      "vs_sp500": {
+        "1d": -0.05,
+        "1w": 0.34,
+        "1m": -4.23
+      }
+    },
+    {
+      "ticker": "XLV",
+      "name": "Health care",
+      "close": 181.35,
+      "absolute": {
+        "1d": -0.07,
+        "1w": 1.86,
+        "1m": -1.27
+      },
+      "vs_sp500": {
+        "1d": 0.09,
+        "1w": 0.25,
+        "1m": -4.56
+      }
+    },
+    {
+      "ticker": "XLI",
+      "name": "Industrials",
+      "close": 169.66,
+      "absolute": {
+        "1d": 0.0,
+        "1w": 2.22,
+        "1m": 4.12
+      },
+      "vs_sp500": {
+        "1d": 0.16,
+        "1w": 0.61,
+        "1m": 0.83
+      }
+    },
+    {
+      "ticker": "XLE",
+      "name": "Energy",
+      "close": 62.3,
+      "absolute": {
+        "1d": 0.35,
+        "1w": 3.75,
+        "1m": 2.3
+      },
+      "vs_sp500": {
+        "1d": 0.51,
+        "1w": 2.14,
+        "1m": -0.99
+      }
+    },
+    {
+      "ticker": "XLB",
+      "name": "Materials",
+      "close": 49.87,
+      "absolute": {
+        "1d": 0.28,
+        "1w": 1.86,
+        "1m": -2.62
+      },
+      "vs_sp500": {
+        "1d": 0.44,
+        "1w": 0.25,
+        "1m": -5.91
+      }
+    },
+    {
+      "ticker": "XLU",
+      "name": "Utilities",
+      "close": 43.63,
+      "absolute": {
+        "1d": -0.14,
+        "1w": 1.54,
+        "1m": 0.05
+      },
+      "vs_sp500": {
+        "1d": 0.02,
+        "1w": -0.07,
+        "1m": -3.24
+      }
+    },
+    {
+      "ticker": "XLRE",
+      "name": "Real estate",
+      "close": 45.18,
+      "absolute": {
+        "1d": 0.02,
+        "1w": 1.99,
+        "1m": 3.01
+      },
+      "vs_sp500": {
+        "1d": 0.18,
+        "1w": 0.38,
+        "1m": -0.28
+      }
+    }
+  ],
+  "vix": {
+    "ticker": "^VIX",
+    "latest": 15.43,
+    "change": 0.61,
+    "change_pct": 4.12,
+    "threshold": 20.0,
+    "series_3m": [
+      {
+        "date": "2026-09-30",
+        "close": 16.34
+      },
+      {
+        "date": "2026-10-01",
+        "close": 16.39
+      },
+      {
+        "date": "2026-10-02",
+        "close": 15.31
+      },
+      {
+        "date": "2026-10-05",
+        "close": 15.52
+      },
+      {
+        "date": "2026-10-06",
+        "close": 15.01
+      },
+      {
+        "date": "2026-10-07",
+        "close": 15.08
+      },
+      {
+        "date": "2026-10-08",
+        "close": 15.41
+      },
+      {
+        "date": "2026-10-09",
+        "close": 14.84
+      },
+      {
+        "date": "2026-10-12",
+        "close": 15.21
+      },
+      {
+        "date": "2026-10-13",
+        "close": 15.27
+      },
+      {
+        "date": "2026-10-14",
+        "close": 16.87
+      },
+      {
+        "date": "2026-10-15",
+        "close": 16.46
+      },
+      {
+        "date": "2026-10-16",
+        "close": 19.99
+      },
+      {
+        "date": "2026-10-19",
+        "close": 18.44
+      },
+      {
+        "date": "2026-10-20",
+        "close": 17.31
+      },
+      {
+        "date": "2026-10-21",
+        "close": 16.68
+      },
+      {
+        "date": "2026-10-22",
+        "close": 19.03
+      },
+      {
+        "date": "2026-10-23",
+        "close": 19.45
+      },
+      {
+        "date": "2026-10-26",
+        "close": 18.39
+      },
+      {
+        "date": "2026-10-27",
+        "close": 17.52
+      },
+      {
+        "date": "2026-10-28",
+        "close": 16.91
+      },
+      {
+        "date": "2026-10-29",
+        "close": 17.2
+      },
+      {
+        "date": "2026-10-30",
+        "close": 19.42
+      },
+      {
+        "date": "2026-11-02",
+        "close": 21.15
+      },
+      {
+        "date": "2026-11-03",
+        "close": 20.83
+      },
+      {
+        "date": "2026-11-04",
+        "close": 16.61
+      },
+      {
+        "date": "2026-11-05",
+        "close": 28.18
+      },
+      {
+        "date": "2026-11-06",
+        "close": 25.64
+      },
+      {
+        "date": "2026-11-09",
+        "close": 19.92
+      },
+      {
+        "date": "2026-11-10",
+        "close": 19.46
+      },
+      {
+        "date": "2026-11-11",
+        "close": 17.49
+      },
+      {
+        "date": "2026-11-12",
+        "close": 18.7
+      },
+      {
+        "date": "2026-11-13",
+        "close": 19.3
+      },
+      {
+        "date": "2026-11-16",
+        "close": 22.91
+      },
+      {
+        "date": "2026-11-17",
+        "close": 25.46
+      },
+      {
+        "date": "2026-11-18",
+        "close": 24.56
+      },
+      {
+        "date": "2026-11-19",
+        "close": 28.44
+      },
+      {
+        "date": "2026-11-20",
+        "close": 35.89
+      },
+      {
+        "date": "2026-11-23",
+        "close": 26.62
+      },
+      {
+        "date": "2026-11-24",
+        "close": 26.36
+      },
+      {
+        "date": "2026-11-25",
+        "close": 28.29
+      },
+      {
+        "date": "2026-11-26",
+        "close": 26.8
+      },
+      {
+        "date": "2026-11-27",
+        "close": 23.81
+      },
+      {
+        "date": "2026-11-30",
+        "close": 21.96
+      },
+      {
+        "date": "2026-12-01",
+        "close": 19.26
+      },
+      {
+        "date": "2026-12-02",
+        "close": 18.38
+      },
+      {
+        "date": "2026-12-03",
+        "close": 18.46
+      },
+      {
+        "date": "2026-12-04",
+        "close": 21.67
+      },
+      {
+        "date": "2026-12-07",
+        "close": 23.26
+      },
+      {
+        "date": "2026-12-08",
+        "close": 21.83
+      },
+      {
+        "date": "2026-12-09",
+        "close": 20.73
+      },
+      {
+        "date": "2026-12-10",
+        "close": 26.23
+      },
+      {
+        "date": "2026-12-11",
+        "close": 23.25
+      },
+      {
+        "date": "2026-12-14",
+        "close": 24.61
+      },
+      {
+        "date": "2026-12-15",
+        "close": 25.4
+      },
+      {
+        "date": "2026-12-16",
+        "close": 23.77
+      },
+      {
+        "date": "2026-12-17",
+        "close": 20.38
+      },
+      {
+        "date": "2026-12-18",
+        "close": 17.39
+      },
+      {
+        "date": "2026-12-21",
+        "close": 17.0
+      },
+      {
+        "date": "2026-12-22",
+        "close": 17.35
+      },
+      {
+        "date": "2026-12-23",
+        "close": 15.68
+      },
+      {
+        "date": "2026-12-24",
+        "close": 14.82
+      },
+      {
+        "date": "2026-12-28",
+        "close": 15.43
+      }
+    ]
+  },
+  "earnings_cache": {
+    "fetched_at": "2026-12-28",
+    "tickers": [
+      "NVDA",
+      "AAPL",
+      "MSFT",
+      "AMZN",
+      "META",
+      "GOOGL",
+      "JPM"
+    ],
+    "events": [
+      {
+        "date": "2027-02-24",
+        "category": "Earnings",
+        "ticker": "NVDA",
+        "title": "NVDA Earnings Report",
+        "impact": "High"
+      },
+      {
+        "date": "2027-01-28",
+        "category": "Earnings",
+        "ticker": "AAPL",
+        "title": "AAPL Earnings Report",
+        "impact": "High"
+      },
+      {
+        "date": "2027-01-27",
+        "category": "Earnings",
+        "ticker": "MSFT",
+        "title": "MSFT Earnings Report",
+        "impact": "High"
+      },
+      {
+        "date": "2027-02-04",
+        "category": "Earnings",
+        "ticker": "AMZN",
+        "title": "AMZN Earnings Report",
+        "impact": "High"
+      },
+      {
+        "date": "2027-01-27",
+        "category": "Earnings",
+        "ticker": "META",
+        "title": "META Earnings Report",
+        "impact": "High"
+      },
+      {
+        "date": "2027-02-03",
+        "category": "Earnings",
+        "ticker": "GOOGL",
+        "title": "GOOGL Earnings Report",
+        "impact": "High"
+      },
+      {
+        "date": "2027-01-14",
+        "category": "Earnings",
+        "ticker": "JPM",
+        "title": "JPM Earnings Report",
+        "impact": "High"
+      }
+    ]
+  },
+  "upcoming_dates": [
+    {
+      "date": "2027-01-05",
+      "category": "Macro",
+      "title": "JOLTS Job Openings (Nov)",
+      "impact": "Medium"
+    },
+    {
+      "date": "2027-01-08",
+      "category": "Macro",
+      "title": "US Employment Situation / Payrolls (Dec)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-13",
+      "category": "Inflation",
+      "title": "CPI Inflation Report (Dec)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-14",
+      "category": "Inflation",
+      "title": "PPI Producer Price Index (Dec)",
+      "impact": "Medium"
+    },
+    {
+      "date": "2027-01-14",
+      "category": "Earnings",
+      "ticker": "JPM",
+      "title": "JPM Earnings Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-15",
+      "category": "Macro",
+      "title": "US Retail Sales (Dec)",
+      "impact": "Medium"
+    },
+    {
+      "date": "2027-01-27",
+      "category": "Fed",
+      "title": "FOMC Rate Decision (Jan 26-27)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-27",
+      "category": "Earnings",
+      "ticker": "MSFT",
+      "title": "MSFT Earnings Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-27",
+      "category": "Earnings",
+      "ticker": "META",
+      "title": "META Earnings Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-28",
+      "category": "Inflation",
+      "title": "Advance Q4 GDP & Dec PCE",
+      "impact": "High"
+    },
+    {
+      "date": "2027-01-28",
+      "category": "Earnings",
+      "ticker": "AAPL",
+      "title": "AAPL Earnings Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-03",
+      "category": "Earnings",
+      "ticker": "GOOGL",
+      "title": "GOOGL Earnings Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-04",
+      "category": "Earnings",
+      "ticker": "AMZN",
+      "title": "AMZN Earnings Report",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-11",
+      "category": "Inflation",
+      "title": "CPI Inflation Report (Jan)",
+      "impact": "High"
+    },
+    {
+      "date": "2027-02-24",
+      "category": "Earnings",
+      "ticker": "NVDA",
+      "title": "NVDA Earnings Report",
+      "impact": "High"
+    }
+  ]
+}
