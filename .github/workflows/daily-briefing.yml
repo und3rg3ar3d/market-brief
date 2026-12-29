@@ -1,0 +1,102 @@
+name: Weekday Market Briefing & Pages Deploy
+
+on:
+  schedule:
+    # 5:50 AM PDT (UTC-7) on weekdays
+    - cron: "50 12 * * 1-5"
+    # 5:50 AM PST (UTC-8) on weekdays
+    - cron: "50 13 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "data.json"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.tz_check.outputs.should_run }}
+    steps:
+      - name: Check Pacific Time DST Gate
+        id: tz_check
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          TZ_OFFSET=$(TZ="America/Los_Angeles" date +%z)
+          if [ "${{ github.event.schedule }}" = "50 13 * * 1-5" ] && [ "$TZ_OFFSET" = "-0800" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "50 12 * * 1-5" ] && [ "$TZ_OFFSET" = "-0700" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch market data
+        run: python fetch_market_data.py
+
+      - name: Commit updated data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data.json || [ -n "$(git ls-files --others --exclude-standard data.json)" ]; then
+            git add data.json
+            git commit -m "chore: update daily market briefing data"
+            git push
+          else
+            echo "No changes in data.json"
+          fi
+
+      - name: Stage static site files
+        run: |
+          mkdir -p _site
+          cp index.html data.json _site/
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "_site"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
