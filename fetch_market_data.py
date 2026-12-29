@@ -157,4 +157,122 @@ def fetch_earnings_events(today_str: str, fallback_by_ticker: dict[str, dict]) -
     return events
 
 
-def get_earnings_
+def get_earnings_events(existing_data: dict, today_pt: date) -> tuple[list[dict], dict]:
+    """Return upcoming earnings events plus the updated cache metadata."""
+    today_str = today_pt.isoformat()
+    cache = existing_data.get("earnings_cache")
+    cache = cache if isinstance(cache, dict) else {}
+
+    if not should_refresh_earnings(cache, today_pt):
+        reused = [ev for ev in cache.get("events", []) if ev.get("date", "") >= today_str]
+        print(f"Reused cached earnings dates (last fetched {cache.get('fetched_at')})")
+        return reused, cache
+
+    fallback_by_ticker = {
+        ev["ticker"]: ev
+        for ev in cache.get("events", [])
+        if isinstance(ev, dict) and ev.get("ticker")
+    }
+    fresh_events = fetch_earnings_events(today_str, fallback_by_ticker)
+    new_cache = {
+        "fetched_at": today_str,
+        "tickers": list(KEY_EARNINGS_TICKERS),
+        "events": fresh_events,
+    }
+    print(f"Refreshed earnings dates for {len(KEY_EARNINGS_TICKERS)} tickers")
+    return fresh_events, new_cache
+
+
+def main() -> None:
+    existing_data = load_existing_data(DATA_PATH)
+
+    sector_tickers = [item["ticker"] for item in SECTORS]
+    all_tickers = sector_tickers + ["^GSPC", "^VIX"]
+
+    raw_df = yf.download(
+        tickers=all_tickers,
+        period="4mo",
+        interval="1d",
+        auto_adjust=False,
+        group_by="ticker",
+        progress=False,
+    )
+
+    sp500_close = extract_close_series(raw_df, "^GSPC")
+    sp500_returns = {
+        "1d": pct_return(sp500_close, 1),
+        "1w": pct_return(sp500_close, 5),
+        "1m": pct_return(sp500_close, 21),
+    }
+
+    date_windows = {
+        "1d": {
+            "start": sp500_close.index[-2].strftime("%Y-%m-%d") if len(sp500_close) > 1 else None,
+            "end": sp500_close.index[-1].strftime("%Y-%m-%d"),
+        },
+        "1w": {
+            "start": sp500_close.index[-6].strftime("%Y-%m-%d") if len(sp500_close) > 5 else None,
+            "end": sp500_close.index[-1].strftime("%Y-%m-%d"),
+        },
+        "1m": {
+            "start": sp500_close.index[-22].strftime("%Y-%m-%d") if len(sp500_close) > 21 else None,
+            "end": sp500_close.index[-1].strftime("%Y-%m-%d"),
+        },
+    }
+
+    sector_rows = []
+    for item in SECTORS:
+        ticker = item["ticker"]
+        close = extract_close_series(raw_df, ticker)
+        abs_ret = {
+            "1d": pct_return(close, 1),
+            "1w": pct_return(close, 5),
+            "1m": pct_return(close, 21),
+        }
+        rel_ret = {
+            window: (
+                round(abs_ret[window] - sp500_returns[window], 2)
+                if abs_ret[window] is not None and sp500_returns[window] is not None
+                else None
+            )
+            for window in ("1d", "1w", "1m")
+        }
+        sector_rows.append(
+            {
+                "ticker": ticker,
+                "name": item["name"],
+                "close": round(float(close.iloc[-1]), 2),
+                "absolute": abs_ret,
+                "vs_sp500": rel_ret,
+            }
+        )
+
+    vix_close = extract_close_series(raw_df, "^VIX")
+    vix_3m = vix_close.tail(63)
+    vix_latest = round(float(vix_3m.iloc[-1]), 2)
+    vix_prev = round(float(vix_3m.iloc[-2]), 2) if len(vix_3m) > 1 else vix_latest
+
+    now_pt = datetime.now(PT_TZ)
+    today_pt = now_pt.date()
+    today_str = today_pt.isoformat()
+
+    earnings_events, earnings_cache = get_earnings_events(existing_data, today_pt)
+    upcoming_events = [e for e in MACRO_EVENTS if e["date"] >= today_str]
+    upcoming_events.extend(earnings_events)
+    upcoming_events.sort(key=lambda x: x["date"])
+
+    payload = {
+        "updated_at_pt": now_pt.strftime("%Y-%m-%d %I:%M %p %Z"),
+        "as_of_close": sp500_close.index[-1].strftime("%Y-%m-%d"),
+        "date_windows": date_windows,
+        "sp500": {
+            "ticker": "^GSPC",
+            "name": "S&P 500",
+            "close": round(float(sp500_close.iloc[-1]), 2),
+            "absolute": sp500_returns,
+        },
+        "sectors": sector_rows,
+        "vix": {
+            "ticker": "^VIX",
+            "latest": vix_latest,
+            "change": round(vix
