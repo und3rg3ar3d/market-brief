@@ -1,3 +1,2 @@
-Plaintext
 yfinance>=1.9.0
 pandas>=2.2.0
