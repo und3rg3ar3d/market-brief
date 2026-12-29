@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c0b0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Market &amp; Sector Rotation</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0c0b0a;
+      --surface: #151412;
+      --surface-2: #1c1a17;
+      --border: #2a2824;
+      --border-strong: #3b3833;
+      --text: #f3efe6;
+      --text-muted: #a8a298;
+      --text-dim: #7c766d;
+
+      --pill-active-bg: #f3efe6;
+      --pill-active-text: #121110;
+
+      --pos-bg: #e4eee6;
+      --pos-val: #153c24;
+      --pos-label: #244530;
+      --pos-sub: #4c6855;
+
+      --neg-bg: #f3e0df;
+      --neg-val: #6d2323;
+      --neg-label: #582727;
+      --neg-sub: #7a4c4b;
+
+      --flat-bg: #ebe9e2;
+      --flat-val: #262320;
+      --flat-label: #3a3632;
+      --flat-sub: #666058;
+
+      --bench-bg: #f3ece1;
+      --bench-val: #181614;
+      --bench-label: #2c2824;
+      --bench-sub: #5d564d;
+
+      --accent-green: #4ade80;
+      --accent-red: #f87171;
+      --accent-amber: #fbbf24;
+      --accent-blue: #60a5fa;
+      --accent-purple: #c084fc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      padding: 24px 18px 56px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Status banner (only shown on preview fallback or fetch error) */
+    .status-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+    }
+
+    .status-banner.visible {
+      display: flex;
+    }
+
+    /* Header */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .refresh-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 0.92rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 4px 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .refresh-btn:hover {
+      opacity: 0.78;
+    }
+
+    .refresh-btn:disabled {
+      opacity: 0.45;
+      cursor: wait;
+    }
+
+    .updated-meta {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      text-align: right;
+    }
+
+    /* Controls bar */
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-group {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .toggle-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      font-size:
