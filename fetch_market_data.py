@@ -275,4 +275,23 @@ def main() -> None:
         "vix": {
             "ticker": "^VIX",
             "latest": vix_latest,
-            "change": round(vix
+            "change": round(vix_latest - vix_prev, 2),
+            "change_pct": round(((vix_latest / vix_prev) - 1.0) * 100.0, 2) if vix_prev else 0.0,
+            "threshold": 20.0,
+            "series_3m": [
+                {"date": idx.strftime("%Y-%m-%d"), "close": round(float(val), 2)}
+                for idx, val in vix_3m.items()
+            ],
+        },
+        "earnings_cache": earnings_cache,
+        "upcoming_dates": upcoming_events[:15],
+    }
+
+    with DATA_PATH.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+    print(f"Wrote {DATA_PATH} as of close {payload['as_of_close']}")
+
+
+if __name__ == "__main__":
+    main()
